@@ -13,7 +13,7 @@ const providerRoutes = require("./routes/providerroutes");
 app.use("/api/providers", providerRoutes);
 
 // User Routes
-const userRoutes = require("./routes/userRoutes");
+const userRoutes = require("./routes/userroutes");
 app.use("/api/users", userRoutes);
 
 // Auth Routes
@@ -25,7 +25,7 @@ const bookingRoutes = require("./routes/bookingroutes");
 app.use("/api/bookings", bookingRoutes);
 
 // Review Routes
-const reviewRoutes = require("./routes/reviewRoutes");
+const reviewRoutes = require("./routes/reviewroutes");
 app.use("/api/reviews", reviewRoutes);
 
 // Home Route
