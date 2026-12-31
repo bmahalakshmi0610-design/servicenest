@@ -2,7 +2,7 @@ const express = require("express");
 const crypto = require("crypto");
 const router = express.Router();
 
-const Review = require("../models/Review");
+const Review = require("../models/review");
 const Booking = require("../models/booking");
 const Provider = require("../models/provider");
 
