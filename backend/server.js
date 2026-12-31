@@ -9,7 +9,7 @@ app.use(cors());
 app.use(express.json());
 
 // Provider Routes
-const providerRoutes = require("./routes/providerRoutes");
+const providerRoutes = require("./routes/providerroutes");
 app.use("/api/providers", providerRoutes);
 
 // User Routes
