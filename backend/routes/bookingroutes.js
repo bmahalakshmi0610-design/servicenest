@@ -59,10 +59,21 @@ router.post("/", async (req, res) => {
       timeSlot,
     });
 console.log("BOOKING DATA:", { provider, bookingDate, timeSlot });
-   const existingBooking = await Booking.findOne({
+
+const selectedDate = new Date(bookingDate);
+selectedDate.setUTCHours(0, 0, 0, 0);
+
+const nextDate = new Date(selectedDate);
+nextDate.setUTCDate(nextDate.getUTCDate() + 1);
+
+const existingBooking = await Booking.findOne({
   provider,
-  bookingDate,
-  timeSlot,
+  bookingDate: {
+    $gte: selectedDate,
+    $lt: nextDate,
+  },
+  timeSlot: timeSlot.trim(),
+  status: { $ne: "cancelled" },
 });
 
 if (existingBooking) {
@@ -71,7 +82,7 @@ if (existingBooking) {
     message: "This provider is already booked for this time slot",
   });
 }
-   
+
    
     await booking.save();
     console.log("BOOKING SAVED - EMAIL PROCESS STARTING");
