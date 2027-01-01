@@ -8,6 +8,13 @@ const transporter = nodemailer.createTransport({
     pass: process.env.EMAIL_PASS,
   },
 });
+transporter.verify((error, success) => {
+  if (error) {
+    console.log("EMAIL CONNECTION ERROR:", error.message);
+  } else {
+    console.log("EMAIL SERVER READY");
+  }
+});
 
 const sendBookingEmail = async (to, bookingDetails) => {
   const secret = process.env.EMAIL_RATING_SECRET;

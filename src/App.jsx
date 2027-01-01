@@ -6,6 +6,7 @@ const [problem, setProblem] = useState("");
 const [selectedService, setSelectedService] = useState("All");
 const [matched, setMatched] = useState(false);
 const [booking, setBooking] = useState(null);
+const bookingInProgress = useRef(false);
 const [bookingError, setBookingError] = useState("");
 
 const [selectedSlots, setSelectedSlots] = useState({});
@@ -247,6 +248,11 @@ async function confirmBooking(provider, event) {
     alert("Provider database ID is missing!");
     return;
   }
+  if (bookingInProgress.current) {
+  return;
+}
+
+bookingInProgress.current = true;
 
   const bookingButton = event.currentTarget;
   const originalText = bookingButton.textContent;
@@ -282,28 +288,33 @@ async function confirmBooking(provider, event) {
 
     const data = await response.json();
 
-    if (!response.ok) {
-      throw new Error(data.message || "Booking failed");
-    }
+console.log("BOOKING RESPONSE DATA:", data);
 
-    setBooking({
-      bookingId: data.booking._id,
-      customerId: user.id,
-      providerDbId: provider._id,
-      providerId: provider.id,
-      provider: provider.name,
-      service: provider.service,
-      slot: slot,
-      price: provider.price,
-    });
+if (!response.ok) {
+  throw new Error(data.message || "Booking failed");
+}
+
+const savedBooking = data.booking || data.data?.booking || data;
+
+setBooking({
+  bookingId: savedBooking._id || savedBooking.id || null,
+  customerId: user.id,
+  providerDbId: provider._id,
+  providerId: provider.id,
+  provider: provider.name,
+  service: provider.service,
+  slot: slot,
+  price: provider.price,
+});
+
 
   } catch (error) {
     setBookingError(error.message);
-
-  } finally {
-    bookingButton.disabled = false;
-    bookingButton.textContent = originalText;
-  }
+} finally {
+  bookingInProgress.current = false;
+  bookingButton.disabled = false;
+  bookingButton.textContent = originalText;
+}
 }
 
 
