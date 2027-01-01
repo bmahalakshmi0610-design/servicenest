@@ -230,7 +230,7 @@ async function handleAuth() {
 
 
 
-async function confirmBooking(provider) {
+async function confirmBooking(provider, event) {
   const slot = selectedSlots[provider.id];
 
   if (!slot) {
@@ -247,6 +247,15 @@ async function confirmBooking(provider) {
     alert("Provider database ID is missing!");
     return;
   }
+
+  const bookingButton = event.currentTarget;
+  const originalText = bookingButton.textContent;
+
+  // Prevent repeated booking requests
+  bookingButton.disabled = true;
+  bookingButton.textContent = "Booking...";
+
+  setBookingError("");
 
   try {
     console.log("SELECTED PROVIDER:", provider._id);
@@ -277,25 +286,26 @@ async function confirmBooking(provider) {
       throw new Error(data.message || "Booking failed");
     }
 
-   setBooking({
-  bookingId: data.booking._id,
-  customerId: user.id,
-  providerDbId: provider._id,
-  providerId: provider.id,
-  provider: provider.name,
-  service: provider.service,
-  slot: slot,
-  price: provider.price
-});
+    setBooking({
+      bookingId: data.booking._id,
+      customerId: user.id,
+      providerDbId: provider._id,
+      providerId: provider.id,
+      provider: provider.name,
+      service: provider.service,
+      slot: slot,
+      price: provider.price,
+    });
 
   } catch (error) {
-    setBookingError(
-      error.message === "This time slot is already booked"
-        ? "This time slot is already booked. Please select another time."
-        : error.message
-    );
+    setBookingError(error.message);
+
+  } finally {
+    bookingButton.disabled = false;
+    bookingButton.textContent = originalText;
   }
 }
+
 
 
 
@@ -1281,7 +1291,7 @@ return (
 
             <button  
               className="primary book"  
-              onClick={() => confirmBooking(provider)}  
+              onClick={(event) => confirmBooking(provider, event)} 
             >  
               Book Now →  
             </button>  
