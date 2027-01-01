@@ -187,8 +187,8 @@ async function handleAuth() {
 
   try {
     const url = authType === "register"
-      ? `${API_BASE_URL}/api/auth/register'
-      : `${API_BASE_URL}/api/auth/login';
+      ? `${API_BASE_URL}/api/auth/register`
+      : `${API_BASE_URL}/api/auth/login`;
 
     const response = await fetch(url, {
       method: "POST",
