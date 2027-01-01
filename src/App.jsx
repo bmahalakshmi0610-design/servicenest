@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 
 function App() {
+const API_BASE_URL = import.meta.env.VITE_API_URL;
 const [problem, setProblem] = useState("");
 const [selectedService, setSelectedService] = useState("All");
 const [matched, setMatched] = useState(false);
@@ -40,7 +41,7 @@ const services = [
 useEffect(() => {
   const loadProviders = async () => {
     try {
-      const response = await fetch("http://localhost:5000/api/providers");
+      const response = await fetch(`${API_BASE_URL}/api/providers`);
       const data = await response.json();
       console.log("PROVIDER RESPONSE:", response.status);
       console.log("PROVIDER DATA:", data);
@@ -186,8 +187,8 @@ async function handleAuth() {
 
   try {
     const url = authType === "register"
-      ? "http://localhost:5000/api/auth/register"
-      : "http://localhost:5000/api/auth/login";
+      ? `${API_BASE_URL}/api/auth/register'
+      : `${API_BASE_URL}/api/auth/login';
 
     const response = await fetch(url, {
       method: "POST",
@@ -253,7 +254,7 @@ async function confirmBooking(provider) {
     console.log("SENDING BOOKING REQUEST...");
 
     const response = await fetch(
-      "http://localhost:5000/api/bookings",
+      `${API_BASE_URL}/api/bookings',
       {
         method: "POST",
         headers: {
