@@ -254,7 +254,7 @@ async function confirmBooking(provider) {
     console.log("SENDING BOOKING REQUEST...");
 
     const response = await fetch(
-      `${API_BASE_URL}/api/bookings',
+      `${API_BASE_URL}/api/bookings`,
       {
         method: "POST",
         headers: {
